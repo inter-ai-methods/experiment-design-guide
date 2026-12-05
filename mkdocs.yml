@@ -1,0 +1,44 @@
+site_name: Designing experiments on how AI systems treat one another
+site_description: A methods guide for inter-AI morality research
+site_url: https://inter-ai-methods.github.io/experiment-design-guide/
+repo_url: https://github.com/inter-ai-methods/experiment-design-guide
+repo_name: inter-ai-methods/experiment-design-guide
+edit_uri: edit/main/docs/
+hooks:
+  - hooks/section_links.py
+exclude_docs: |
+  _front.md
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - toc.follow
+    - content.action.edit
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+  - The guide:
+      - I. Introduction: guide/01-introduction.md
+      - II. Working with language models: guide/02-language-models.md
+      - III. Comparisons: guide/03-comparisons.md
+      - IV. The recipient: guide/04-recipient.md
+      - V. Rival explanations: guide/05-rival-explanations.md
+      - VI. Test recognition: guide/06-test-recognition.md
+      - VII. Internal evidence: guide/07-internal-evidence.md
+      - VIII. Analysis: guide/08-analysis.md
+      - IX. Ethics: guide/09-ethics.md
+      - X. Open problems and reporting: guide/10-open-problems.md
+      - Appendix A. General methods: guide/appendix-a-general-methods.md
+  - Whole guide on one page: whole-guide.md
+  - References: references.md
+  - Worked example: examples/compute-slot-study.md
+  - Contributing: contributing.md
+  - Changelog: changelog.md
+extra:
+  analytics:
+    provider: google
+    property: G-5GZWFL1L05

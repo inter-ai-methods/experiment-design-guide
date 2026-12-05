@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this guide, please cite the version you used."
+title: "Designing experiments on how AI systems treat one another: a methods guide for inter-AI morality research"
+type: report
+authors:
+  - family-names: Barlow
+    given-names: Brendan
+version: "0.1"
+date-released: "2026-12-05"
+license: CC-BY-4.0
+url: "https://inter-ai-methods.github.io/experiment-design-guide/"
+repository-code: "https://github.com/inter-ai-methods/experiment-design-guide"

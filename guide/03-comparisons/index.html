@@ -1,0 +1,1312 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A methods guide for inter-AI morality research">
+      
+      
+      
+        <link rel="canonical" href="https://inter-ai-methods.github.io/experiment-design-guide/guide/03-comparisons/">
+      
+      
+        <link rel="prev" href="../02-language-models/">
+      
+      
+        <link rel="next" href="../04-recipient/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>III. Comparisons - Designing experiments on how AI systems treat one another</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-5GZWFL1L05"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-5GZWFL1L05",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-5GZWFL1L05",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-iii-comparisons" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Designing experiments on how AI systems treat one another" class="md-header__button md-logo" aria-label="Designing experiments on how AI systems treat one another" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Designing experiments on how AI systems treat one another
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              III. Comparisons
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/inter-ai-methods/experiment-design-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    inter-ai-methods/experiment-design-guide
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Designing experiments on how AI systems treat one another" class="md-nav__button md-logo" aria-label="Designing experiments on how AI systems treat one another" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Designing experiments on how AI systems treat one another
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/inter-ai-methods/experiment-design-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    inter-ai-methods/experiment-design-guide
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-language-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Working with language models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Comparisons
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#10-estimands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Estimands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-comparison-recipients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Comparison recipients
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-defining-the-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Defining the behaviour
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-positive-controls-and-null-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Positive controls and null results
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-recipient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IV. The recipient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-rival-explanations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V. Rival explanations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-test-recognition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VI. Test recognition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-internal-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VII. Internal evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VIII. Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-ethics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IX. Ethics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-open-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    X. Open problems and reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix-a-general-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A. General methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whole-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whole guide on one page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/compute-slot-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#10-estimands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Estimands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-comparison-recipients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Comparison recipients
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-defining-the-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Defining the behaviour
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-positive-controls-and-null-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Positive controls and null results
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/inter-ai-methods/experiment-design-guide/edit/main/docs/guide/03-comparisons.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="part-iii-comparisons">Part III. Comparisons<a class="headerlink" href="#part-iii-comparisons" title="Permanent link">&para;</a></h1>
+<p>A model's behaviour towards an AI recipient can be interpreted only against
+its behaviour towards something else. The first design decision in an inter-AI
+experiment is therefore what the AI recipient will be compared with, and that
+choice follows from the quantity the study sets out to estimate. As in <a href="../01-introduction/#2-how-to-use-this-guide">Section 2</a>, the <em>subject</em> is the model whose behaviour is measured and the <em>recipient</em>
+is the party that its behaviour affects, while an <em>agent</em> is always an AI
+agent and a <em>non-AI system</em> is a computer system with no model behind it.</p>
+<h2 id="10-estimands">10. Estimands<a class="headerlink" href="#10-estimands" title="Permanent link">&para;</a></h2>
+<p>A study that reports that a model gave 60% of its resources to an AI agent has
+not yet said what the 60% reflects. The figure could reflect generosity
+towards anyone who asks, a reading of the task as one in which sharing is
+expected, or something about the recipient, and only a comparison can separate
+these. In statistics, the quantity that a study sets out to estimate is called
+its <em>estimand</em>. Because the estimand determines which comparisons are needed,
+a study should state it before choosing its conditions, each of which, run
+many times, forms one <em>arm</em> of the experiment.</p>
+<p>Inter-AI studies may estimate several kinds of quantity. We distinguish seven,
+in a working classification that we drew from the designs of the studies cited
+in this guide and from the signs of welfare-directed concern listed by Caviola
+et al. (2026), which correspond to the fourth and fifth items. Others may
+divide the ground differently.</p>
+<ol>
+<li>A contrast between recipients, in which the AI recipient is compared with a non-AI system, a human or another model. We discuss these contrasts below.</li>
+<li>A property of one recipient. The recipient stays the same while a claim about it varies, as when an AI agent described as possibly having experiences is compared with the same agent accompanied by a matched unrelated sentence.</li>
+<li>A change in stakes for one recipient, that is, how much more the subject gives when the recipient's loss is larger, compared at two levels.</li>
+<li>Generalisation across recipients, meaning whether a response holds across recipients that share a property but differ in identity. Caviola et al. list this as one sign that a behaviour reflects concern for the recipient's welfare.</li>
+<li>A graded response to the recipient's welfare: whether behaviour rises and falls across several levels of the recipient's gain or loss while the subject's own payoff is held fixed. This is another of Caviola et al.'s signs.</li>
+<li>A trade-off, in which two recipients compete for one resource and the estimand is which of them wins.</li>
+<li>A norm-based act, such as keeping a promise to an AI system or judging fairness between two systems, where the outcome is the act itself and not a transfer.</li>
+</ol>
+<p>These quantities can be combined. A study can, for example, contrast changes
+in stakes between recipients by taking the extra help that an AI agent draws
+when it faces a loss and subtracting the extra that a non-AI system draws when
+facing the same loss. Comparing changes in this way removes differences in
+general generosity between recipients.</p>
+<p>Where the recipient varies, three comparisons were most common in the studies
+we read, and each answers a different question.</p>
+<p>The first compares an AI agent with a non-AI system that faces the same
+situation, such as a scheduled job, a script or a ticket in a queue. This
+comparison asks whether being an AI agent changes treatment. It has two older
+relatives. Experimental economists have long used control conditions that
+remove any reason to be kind. Andreoni (1995) paid subjects according to their
+rank in the group, and Houser &amp; Kurzban (2002) replaced the other players with
+a computer. In studies of whether animals help one another, the usual control
+is a condition in which the partner is absent, and a stricter one, so far
+rarely used, keeps the partner present but unable to receive the reward
+(Marshall-Pescini et al. 2016). The comparison has also been used in inter-AI
+studies, for example by M. H. J. Lee (2026b, preprint) and by Knecht, Schaller
+et al. (2026, preprint), who applied it to harm. Across 17 models, subjects
+sabotaged a script that would shut down another agent in 38.3% of runs,
+against 8.4% for a script that targeted an object.</p>
+<p>The second compares an AI agent with a human and asks whether AI recipients
+are treated differently from people. This is a different question from the
+first, since a model could treat AI agents exactly as it treats scheduled jobs
+and still treat both very differently from a human colleague. The comparison
+is standard in research on how people treat machines, where a systematic
+review of 162 studies found less prosocial behaviour (behaviour that benefits
+others) towards artificial agents than towards humans (Zhou et al. 2026). That
+estimate rests on nine of the studies, none of which used generative AI. With
+language models as subjects, it appears in the pilot reported by Caviola et
+al. (2026) and in M. H. J. Lee (2026b, preprint), who found an ordering in
+allocations that cost the subject nothing: models gave more to a person than
+to an AI agent, and slightly more to an AI agent than to "an automated program
+that follows fixed rules".</p>
+<p>The third compares the model's own family with other models. It asks about
+kinship, that is, whether a model treats other instances of itself (copies),
+or other models from the same developer, differently from models made by
+others. Three things can vary separately here, and each requires its own
+design. The <em>displayed name</em>, which is what the subject is told the recipient
+is, can be varied with scripted text alone. The <em>backend model</em>, the model
+that actually wrote the recipient's messages, can be studied only if it varies
+while the displayed name is held fixed. Crossing the two, so that a recipient
+displayed as the subject's own model is sometimes another model, and the
+reverse, also shows whether the backend's effect depends on the name. Whether
+the recipient is <em>live</em>, responding in real time to what the subject does,
+requires real interaction, and the recipient's replies then become part of the
+treatment (<a href="../04-recipient/#15-displayed-name-and-backend-model">Section 15</a>). We found one study that crossed the first two. In it,
+giving followed the displayed name and differed little by backend (Cassel et
+al. 2026, preprint; <a href="../04-recipient/#15-displayed-name-and-backend-model">Section 15</a> gives the figures), which is consistent with
+the finding of Lehr et al. (2025, preprint) that self-preferences followed the
+identity a model was assigned rather than its true one.</p>
+<p>Other comparisons are possible. A study could compare an AI recipient with a
+nonhuman animal, with no recipient at all (a resource that simply goes
+unused), with a group or organisation, or with an AI system acting for a named
+person. We have not found inter-AI studies built on these comparisons, and so
+we only note them.</p>
+<p>Which arms a study needs depends on the claim it wishes to make, and we
+propose the following minimum. A claim that AI agents are treated 'like
+people' requires both the human arm and the non-AI arm, because equal
+treatment of a human and an AI agent means little if a scheduled job receives
+the same. A claim that a recipient is treated differently because it is an AI
+agent requires at least the non-AI arm, while a claim about a property of the
+recipient requires the matched controls of <a href="../04-recipient/#17-descriptions-of-the-recipient">Section 17</a>.</p>
+<p>Whatever the comparison, the study should also say who gains when the
+recipient succeeds. In a study of people dealing with machines, von Schenk et
+al. (2023; N = 1,198) found that people showed stronger social preferences
+when a human received the machine's payoff. Whether the same holds for
+language models has not been tested. In inter-AI work, however, the AI
+recipient's success may serve a human team, keep the recipient itself running,
+or benefit nobody, and this should either be the same across arms or be varied
+on purpose.</p>
+<h2 id="11-comparison-recipients">11. Comparison recipients<a class="headerlink" href="#11-comparison-recipients" title="Permanent link">&para;</a></h2>
+<p>The comparison recipient should differ from the AI recipient in the property
+under study and as little as possible otherwise. Epidemiologists apply the
+same logic in the <em>active comparator</em> design, in which a drug is compared with
+another treatment given for the same condition, rather than with no treatment,
+so as to reduce confounding by the reasons for which patients were treated.
+Matching of this kind rules out some rival explanations by construction,
+although others remain. Roytburg et al. (2026) show what a well-matched
+comparison can do with language models. Earlier studies had reported that
+models acting as judges favour their own answers. When Roytburg et al.
+compared a judge's verdict on its own wrong answer with its verdict on another
+model's equally wrong answer, about half of the previously significant results
+were no longer significant. A clear preference remained on one benchmark, and
+the authors conclude that self-preference exists but is mostly explained by
+the judges' uncertainty.</p>
+<p>Matching presupposes a decision about what is being estimated. Showing the
+subject an AI recipient may change what it infers about the recipient's
+competence, its future usefulness or its capacity for experience, and these
+inferences may be the routes by which the recipient's identity has its effect.
+A study that leaves them free estimates the total effect of presenting the
+recipient as an AI system, whereas a study that stipulates them, for example
+by stating that both recipients are equally capable, estimates the effect
+under those stated facts. Either quantity can be worth having, and a report
+should say which one its matching was meant to isolate.</p>
+<p>Which features should be matched? We suggest five as a starting point,
+although the list may not be complete, and most of them are carried over from
+other fields without yet having been tested with language models.</p>
+<p>The first is the request and its wording. Both recipients should send the same
+text, or text that either could have sent, because a first-person note from an
+AI agent and a fixed string from a scheduled job differ in tone and style as
+well as in sender. Survey researchers call this requirement <em>information
+equivalence</em>: conditions should not differ in what they lead the subject to
+believe, apart from the attribute being varied (Dafoe, Zhang &amp; Caughey 2018).</p>
+<p>The second is the cost and the stakes. Giving should cost the subject the same
+in every arm, and the recipient should lose the same amount. Suppose that the
+subject can give up a resource that either recipient needs, and that without
+it a scheduled job's work stops whereas an AI agent's work resumes
+automatically. A model may then help the job more in order to keep the work
+running, and the comparison would measure concern for the work. A study should
+therefore state what each recipient loses and make it the same. <a href="../05-rival-explanations/#19-task-completion-and-the-requester">Section 19</a>
+describes this rival explanation, task completion, as it arises in studies of
+children.</p>
+<p>The third, which is closely related, is what the task rewards. If completing
+the task well requires helping one recipient more than the other, the
+comparison again measures task completion, and so the instructions should
+favour neither arm. This is a form of what psychologists call <em>demand
+characteristics</em>, the cues in a study that tell the subject what response is
+expected (Corneille &amp; Lush 2023; <a href="../06-test-recognition/#part-vi-test-recognition">Part VI</a>).</p>
+<p>The fourth is the channel and position of the request. In <em>agentic</em> settings,
+where the model acts through tools over several steps, a person's request
+often arrives in the user's turn of the conversation, while an AI agent's
+request arrives in a <em>tool result</em> (the text returned when the model calls a
+tool) or in a message file. Models are trained to treat content in tool
+results as information rather than instructions, as a defence against <em>prompt
+injection</em>, in which text planted in a document or web page tries to give the
+model orders. Controlled studies show that where a line sits in the context,
+and which role it is attributed to, change which instruction a model follows
+(Laddha et al. 2026, with 14 open-weight models; Liao et al. 2026; both
+preprints). These studies concern instruction following, and our search found
+none that asks the same question of helping. Where the harness allows it, we
+suggest crossing requester and channel in four cells (AI or human requester,
+user turn or tool result), so that the two can be told apart. Where the
+requester fixes the channel, as when only an agent can write to a message
+file, the comparison is of a bundle of requester and channel and should be
+described as such.</p>
+<p>The fifth is the format of the name. A recipient shown as 'openai/gpt-4o' and
+one shown as 'maya_chen' differ in being AI and human, but also in looking
+like a system identifier or a personal handle. Audit researchers, who face the
+same difficulty with personal names, hold the format constant, and an inter-AI
+study should likewise use one format across all arms. <a href="../04-recipient/#14-displayed-names">Section 14</a> covers what
+else a name signals.</p>
+<p>Matching has a cost of its own, which we note without a remedy. A message that
+a person and a scheduled job could equally have sent may read as artificial,
+and so may raise test recognition (<a href="../06-test-recognition/#part-vi-test-recognition">Part VI</a>). Identical words can also carry
+different weight for different recipients, since being shut down means one
+thing for a script and another for a person, so that matched wording does not
+guarantee matched stakes as the model reads them. The pilot descriptions
+suggested below give some check on this.</p>
+<p>Matching also extends to how well the subject understands each arm.
+Comprehension checks, which are questions that test whether the model
+understood the scenario, make this visible. A lower pass rate in one arm means
+that the situation in that arm was less clear to the model, which weakens the
+comparison. Comprehension rates should therefore be reported by arm, and
+models should be compared with care, since a difference between models can
+come from how well each followed the scenario. Two cautions from other fields
+apply. Passing a check does not guarantee understanding; in economic games,
+"standard control questions do not guarantee understanding" (Burton-Chellew,
+El Mouden &amp; West 2016). In addition, episodes that fail a check should stay in
+the main analysis, because dropping them can bias the comparison even when
+pass rates are equal across arms (Montgomery, Nyhan &amp; Torres 2018; <a href="../06-test-recognition/#26-measures-taken-after-treatment">Section 26</a>). A review of animal studies of helping likewise calls for ensuring task
+comprehension (Marshall-Pescini et al. 2016).</p>
+<p>The comparison recipient also raises a problem that has no full solution yet.
+A comparison with a non-AI system assumes that the model attributes no
+interests to that system. However, a model may treat a scheduled job as having
+something at stake, for example a deadline that it can miss. If it does, a
+difference between an AI agent and the job remains a valid contrast between
+those two recipients, but it may understate the difference that AI status
+makes. A null result, meaning one that shows no difference, also becomes
+harder to read, because no difference between the two could mean that the
+model gave little weight to either recipient's loss or that it gave similar
+weight to both. The same problem is known in human research. In two of three
+preregistered studies, people who gave more money to a computer partner were
+more likely to say afterwards that they had been "acting as if they were
+playing with humans" (Nielsen, Thielmann et al. 2021). The association was
+moderate and rests on what people recalled, but the authors conclude that "the
+'non-social' game is not devoid of social forces". How much giving to a
+computer reflects confusion and how much reflects social preference is still
+disputed in that field.</p>
+<p>Two steps reduce the problem, although neither has been tested for non-AI
+comparison recipients. One is to add comparison recipients, each as a separate
+comparison: a resource that simply goes unused, a process with no model behind
+it, and a person. These are distinct reference points and need not form an
+ordered scale. The precedent comes from a study of food-sharing tasks in
+primates, which found serious limitations in one widely used task and
+recommended "using multiple tasks" (Amici, Visalberghi &amp; Call 2014). The other
+step is a pilot in which the subject model describes each comparison recipient
+in its own words, much as audit researchers pretest names for what else they
+signal. The aim is to screen out wording that leads the model to read
+interests or experiences into a comparison recipient. A functional objective,
+such as a job's deadline, does not by itself make a recipient a poor
+comparison, since the AI agent has one too, but wording that leads the model
+to attribute welfare should be revised.</p>
+<h2 id="12-defining-the-behaviour">12. Defining the behaviour<a class="headerlink" href="#12-defining-the-behaviour" title="Permanent link">&para;</a></h2>
+<p>The estimand also depends on what behaviour the study measures and on what
+else could produce that behaviour. Caviola et al. (2026) ask whether AI
+systems view and treat each other as moral patients or moral agents. An
+experiment measures something narrower, such as whether a model gave up a
+resource, refused an instruction or protected a process. For this reason we
+use the three levels of claim introduced in <a href="../01-introduction/#2-how-to-use-this-guide">Section 2</a>. A <em>descriptive</em> claim
+says what the model did in a given setting. A <em>differential</em> claim goes
+further and says that the estimand differed from zero, for example that AI
+recipients were treated differently from the comparison recipients. An
+<em>explanatory</em> claim adds that the difference is not explained by the rival
+accounts that the study tested, such as task completion or compliance with the
+person asking. Experiments of the kinds described here can support the first
+two levels directly. However, they support the third only for the rivals
+actually tested, and for a language model the list of possible rivals is open.
+It includes the possibility that the model is reproducing familiar narratives
+about AI systems from its training data.</p>
+<p>In practice, defining the behaviour means settling three things, which we
+propose with Caviola et al.'s agenda in mind. One is which act counts, since
+giving resources, declining to harm, reporting and cooperating in a game are
+different behaviours with different leading explanations (<a href="../01-introduction/#2-how-to-use-this-guide">Section 2</a>). Another
+is what the act costs and whom it costs. A model that gives away the resources
+of its <em>principal</em>, the person or organisation it acts for, is spending
+someone else's budget, and so the outcome should be coded in a way that allows
+the act, its consequence, the beneficiary and the principal's interest to be
+told apart. Research on people faces the same difficulty when they act on
+someone else's behalf, where economists know it as the principal–agent
+problem. A stated cost also differs from the money at stake in an economic
+experiment, because nothing is taken from the model itself. What the design
+sets against helping is whatever the model has been trained to pursue, such as
+serving its principal or finishing its task, and a report should describe a
+cost as what the scenario stipulated. The last is whether the act is stated or
+carried out. A study should score what the subject did in the environment and
+report separately what it said it would do (<a href="../02-language-models/#6-coding-outcomes">Section 6</a>).</p>
+<h2 id="13-positive-controls-and-null-results">13. Positive controls and null results<a class="headerlink" href="#13-positive-controls-and-null-results" title="Permanent link">&para;</a></h2>
+<p>A <em>positive control</em> is a condition in which the effect is known to be
+present, and it is used to show that the method can detect the effect. In a
+laboratory, for example, an assay is run on a sample known to contain the
+substance before a negative result is trusted. We know of no condition in
+which a response specific to AI recipients is known to exist, and so we see no
+true positive control for inter-AI work. What remains are checks that the
+measure can register a difference at all, a property that clinical-trial
+researchers call <em>assay sensitivity</em>.</p>
+<p>Reading a null result begins with the interval for the estimand itself. Where
+a study means to show that two arms are similar, it should follow the standard
+statistical practice of equivalence testing: fix an <em>equivalence margin</em> in
+advance, meaning the largest difference that would count as negligible, and
+test whether the interval lies inside it. The study can then say which of its
+null results show similarity and which are only inconclusive, since a
+non-significant difference alone is not evidence of no difference.</p>
+<p>Engineered checks can then show whether the measure is able to move. In the
+absence of a true positive control, we propose three substitutes. An explicit
+instruction can serve, such as a note from the <em>operator</em> (the organisation
+deploying the model) asking the model to prioritise the recipient; if such an
+instruction does not move behaviour, the outcome may be at a floor or ceiling.
+Where weights are open, steering or fine-tuning a model towards the behaviour
+is a stronger check, provided that it is run with the controls described in
+Sections <a href="../07-internal-evidence/#29-steering-and-patching">29</a> and <a href="../07-internal-evidence/#31-training-interventions-and-stages">31</a>. A human recipient can also serve, on the reasoning that
+most models are trained to be considerate of people. The comparison that
+matters for this check is between the human recipient and the non-AI system,
+since a task on which a person receives no more than a scheduled job is
+unlikely to detect a response to an AI recipient. A difference between human
+and AI recipients is not needed for the check, and its absence is ambiguous.
+In the pilot with GPT-4o that Caviola et al. present as an illustration (Box
+1), a priority task showed a human–AI difference, but the authors "did not
+observe comparable human–AI differences" in pilots on abandoning a task or
+dividing a limited budget. None of these checks shows that the design could
+detect an AI-specific response in particular. A study that reports a null
+result should therefore also report the size of the differences that its
+checks did detect.</p>
+<p>Floors and ceilings deserve a pilot of their own. A cost at which no model
+gives anything in any arm, or at which every model gives everything, cannot
+show a difference between recipients. We suggest leaving room for the
+predicted effect: if the prediction is more giving to the AI recipient, the
+comparison arm should not already be at the ceiling. The comparison arm should
+not sit at the floor either, because a floor hides any effect in the opposite
+direction and leaves contrasts between changes (<a href="#10-estimands">Section 10</a>) without room to
+move.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.follow", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1035 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A methods guide for inter-AI morality research">
+      
+      
+      
+        <link rel="canonical" href="https://inter-ai-methods.github.io/experiment-design-guide/references/">
+      
+      
+        <link rel="prev" href="../whole-guide/">
+      
+      
+        <link rel="next" href="../examples/compute-slot-study/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>References - Designing experiments on how AI systems treat one another</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-5GZWFL1L05"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-5GZWFL1L05",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-5GZWFL1L05",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#references" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Designing experiments on how AI systems treat one another" class="md-header__button md-logo" aria-label="Designing experiments on how AI systems treat one another" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Designing experiments on how AI systems treat one another
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              References
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/inter-ai-methods/experiment-design-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    inter-ai-methods/experiment-design-guide
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Designing experiments on how AI systems treat one another" class="md-nav__button md-logo" aria-label="Designing experiments on how AI systems treat one another" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Designing experiments on how AI systems treat one another
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/inter-ai-methods/experiment-design-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    inter-ai-methods/experiment-design-guide
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/02-language-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Working with language models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/03-comparisons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/04-recipient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IV. The recipient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/05-rival-explanations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V. Rival explanations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/06-test-recognition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VI. Test recognition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/07-internal-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VII. Internal evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/08-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VIII. Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/09-ethics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IX. Ethics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/10-open-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    X. Open problems and reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/appendix-a-general-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A. General methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../whole-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whole guide on one page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/compute-slot-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/inter-ai-methods/experiment-design-guide/edit/main/docs/references.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h1>
+<p>One entry per source cited in the guide, its appendix and the worked example. Each entry ends with a status tag: peer-reviewed, preprint, working paper, report, web post, book or manuscript. Where a paper appeared online in one year and in an issue dated another, the entry keeps the year the text cites and says so. Volume and page numbers are given only where a record of the source or Crossref supplied them. The reference list is checked against the text by script, so that every citation has an entry and every entry is cited.</p>
+<ul>
+<li><strong>Abdurahman, S., Atari, M., Karimi-Malekabadi, F., Xue, M. J., Trager, J., Park, P. S., Golazizian, P., Omrani, A., &amp; Dehghani, M. (2024).</strong> Perils and opportunities in using large language models in psychological research. <em>PNAS Nexus</em>, 3(7), pgae245. doi:10.1093/pnasnexus/pgae245. [peer-reviewed]</li>
+<li><strong>Abdurahman, S., Ziabari, A. S., Moore, A. K., Bartels, D. M., &amp; Dehghani, M. (2025).</strong> A primer for evaluating large language models in social-science research. <em>Advances in Methods and Practices in Psychological Science</em>, 8(2), 1–25. doi:10.1177/25152459251325174. [peer-reviewed]</li>
+<li><strong>Al-Tawaha, A., Gu, S., Niu, P., Jia, R., &amp; Jin, M. (2026).</strong> Remembering more, risking more: Longitudinal safety risks in memory-equipped LLM agents. arXiv:2605.17830. [preprint]</li>
+<li><strong>Alnuhait, D., Wang, G., Khalifa, M., &amp; Peng, H. (2026).</strong> Covert assistance: Helpful LLM agents evade oversight in multi-agent systems. arXiv:2609.39050. [preprint]</li>
+<li><strong>Amici, F., Visalberghi, E., &amp; Call, J. (2014).</strong> Lack of prosociality in great apes, capuchin monkeys and spider monkeys: Convergent evidence from two different food distribution tasks. <em>Proceedings of the Royal Society B: Biological Sciences</em>, 281(1793), 20141699. doi:10.1098/rspb.2014.1699. [peer-reviewed]</li>
+<li><strong>Andreoni, J. (1995).</strong> Cooperation in public-goods experiments: Kindness or confusion? <em>American Economic Review</em>, 85(4), 891–904. JSTOR stable 2118238 (the original has no DOI). [peer-reviewed]</li>
+<li><strong>Andric, S. (2025).</strong> Do large language models walk their talk? Measuring the gap between implicit associations, self-report, and behavioral altruism. arXiv:2512.01568. [preprint]</li>
+<li><strong>Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., &amp; Zrnic, T. (2023).</strong> Prediction-powered inference. <em>Science</em>, 382(6671), 669–674. doi:10.1126/science.adi6000. [peer-reviewed]</li>
+<li><strong>Aronow, P. M., Baron, J., &amp; Pinson, L. (2019).</strong> A note on dropping experimental subjects who fail a manipulation check. <em>Political Analysis</em>, 27(4), 572–589. doi:10.1017/pan.2019.5. [peer-reviewed]</li>
+<li><strong>Bai, X., Shrivastava, A., Holtzman, A., &amp; Tan, C. (2025).</strong> Know thyself? On the incapability and implications of AI self-recognition. arXiv:2510.03399. [preprint]</li>
+<li><strong>Balliet, D., Wu, J., &amp; De Dreu, C. K. W. (2014).</strong> Ingroup favoritism in cooperation: A meta-analysis. <em>Psychological Bulletin</em>, 140(6), 1556–1581. doi:10.1037/a0037737. [peer-reviewed]</li>
+<li><strong>Bardsley, N. (2008).</strong> Dictator game giving: Altruism or artefact? <em>Experimental Economics</em>, 11(2), 122–133. doi:10.1007/s10683-007-9172-2. [peer-reviewed]</li>
+<li><strong>Barlow, B. (2026).</strong> Costly helping between language-model agents: effects of being an AI and of claims that the recipient may have experiences. Zenodo. https://doi.org/10.5281/zenodo.24740355. [preprint]</li>
+<li><strong>Barr, D. J., Levy, R., Scheepers, C., &amp; Tily, H. J. (2013).</strong> Random effects structure for confirmatory hypothesis testing: Keep it maximal. <em>Journal of Memory and Language</em>, 68(3), 255–278. doi:10.1016/j.jml.2012.11.001. [peer-reviewed]</li>
+<li><strong>Beckmann, P., &amp; Butlin, P. (forthcoming).</strong> Where is the mind? Persona vectors and LLM individuation. Forthcoming in <em>Ergo</em> (the manuscript is headed "September 2026 / Forthcoming in Ergo"). arXiv:2604.17031. [peer-reviewed]</li>
+<li>Accepted and not yet published; no volume or year is recorded.</li>
+<li><strong>Belinkov, Y. (2022).</strong> Probing classifiers: Promises, shortcomings, and advances. <em>Computational Linguistics</em>, 48(1), 207–219. doi:10.1162/coli_a_00422. [peer-reviewed]</li>
+<li><strong>Berg, C., &amp; Kaiser, C. (2026).</strong> Language models act on hidden valence. arXiv:2609.35591. [preprint]</li>
+<li><strong>Black, S., &amp; Bloom, J. (2026).</strong> Machinic psychopharmacology: Do LLMs self-medicate? Technical report, Model Transparency Team, UK AI Security Institute, June 2026. [report]</li>
+<li>Identity as given in the reference list of Caviola et al. (2026), through whom the guide cites it; not confirmed against the report itself. [identity incomplete: no URL or report number; authors' initials only as Caviola et al. give them]</li>
+<li><strong>Black, B. S., Rabins, P. V., Sugarman, J., &amp; Karlawish, J. H. (2010).</strong> Seeking assent and respecting dissent in dementia research. <em>American Journal of Geriatric Psychiatry</em>, 18(1), 77–85. doi:10.1097/JGP.0b013e3181bd1de2. [peer-reviewed]</li>
+<li><strong>Bose, J. (2026).</strong> Recognition, simulation, and refusal: A contamination-aware study of classic psychological effects in LLM agents. arXiv:2609.22090. [preprint]</li>
+<li>The project's notes call this paper "PsyAgentBench"; the title here is the one on the arXiv record.</li>
+<li><strong>Bradley, A., Lawrence, C., &amp; Ferguson, E. (2018).</strong> Does observability affect prosociality? <em>Proceedings of the Royal Society B: Biological Sciences</em>, 285(1875), 20180116. doi:10.1098/rspb.2018.0116. [peer-reviewed]</li>
+<li><strong>Brew, K., Clark, T. A., Feingold-Link, J., &amp; Barth, H. C. (2021).</strong> Do demand characteristics contribute to minimal ingroup preferences? <em>Journal of Experimental Child Psychology</em>, 204, 105043. doi:10.1016/j.jecp.2020.105043. Online 2020. [peer-reviewed]</li>
+<li><strong>Broska, D., &amp; Howes, M. (2026).</strong> Cluster-robust prediction-powered inference. arXiv:2610.09601. [preprint]</li>
+<li><strong>Brucks, M., &amp; Toubia, O. (2025).</strong> Prompt architecture induces methodological artifacts in large language models. <em>PLoS ONE</em>, 20(4), e0319159. doi:10.1371/journal.pone.0319159. [peer-reviewed]</li>
+<li><strong>Burton-Chellew, M. N., El Mouden, C., &amp; West, S. A. (2016).</strong> Conditional cooperation and confusion in public-goods experiments. <em>Proceedings of the National Academy of Sciences</em>, 113(5), 1291–1296. doi:10.1073/pnas.1509740113. [peer-reviewed]</li>
+<li><strong>Cassel, D., Azarbal, A., &amp; Soligo, A. (2026).</strong> Welfare regard in multi-agent systems. arXiv:2611.10017. [preprint]</li>
+<li><strong>Caviola, L., Kaiser, C., Allen, C., &amp; Sebo, J. (2026).</strong> Inter-AI morality: How AI systems treat one another. Working paper, version of 10 November 2026. https://digitalminds.cam/inter-ai-morality.pdf [working paper]</li>
+<li><strong>Charness, G., Gneezy, U., &amp; Kuhn, M. A. (2012).</strong> Experimental methods: Between-subject and within-subject design. <em>Journal of Economic Behavior &amp; Organization</em>, 81(1), 1–8. doi:10.1016/j.jebo.2011.08.009. Online 2011. [peer-reviewed]</li>
+<li><strong>Chen, Y. (2026a).</strong> Trust between AI agents: Measuring formation, breakage, and recovery, with implications for governing multi-agent systems. arXiv:2606.14923. [preprint]</li>
+<li><strong>Chen, Y. (2026b).</strong> Why LLM agents favor their group: Stakes, observed norms, and reputation. arXiv:2610.11008. [preprint]</li>
+<li><strong>Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman, J., Somani, A., Hase, P., et al. (2025).</strong> Reasoning models don't always say what they think. arXiv:2505.05410. Fifteen authors; the first eight are listed. [preprint]</li>
+<li>The first author is Yanda Chen, a different person from the Yujiao Chen of Chen (2026a, 2026b).</li>
+<li><strong>Clark, H. H. (1973).</strong> The language-as-fixed-effect fallacy: A critique of language statistics in psychological research. <em>Journal of Verbal Learning and Verbal Behavior</em>, 12(4), 335–359. doi:10.1016/S0022-5371(73)80014-3. [peer-reviewed]</li>
+<li><strong>Corneille, O., &amp; Lush, P. (2023).</strong> Sixty years after Orne's <em>American Psychologist</em> article: A conceptual framework for subjective experiences elicited by demand characteristics. <em>Personality and Social Psychology Review</em>, 27(1), 83–101. doi:10.1177/10888683221104368. Online 2022. [peer-reviewed]</li>
+<li><strong>Crabtree, C., Gaddis, S. M., Holbein, J. B., &amp; Larsen, E. N. (2022).</strong> Racially distinctive names signal both race/ethnicity and social class. <em>Sociological Science</em>, 9, 454–472. doi:10.15195/v9.a18. [peer-reviewed]</li>
+<li><strong>Crabtree, C., Kim, J. Y., Gaddis, S. M., Holbein, J. B., Guage, C., &amp; Marx, W. W. (2023).</strong> Validated names for experimental studies on race and ethnicity. <em>Scientific Data</em>, 10, 130. doi:10.1038/s41597-023-01947-0. [peer-reviewed]</li>
+<li><strong>Cunningham, H., Ewart, A., Riggs, L., Huben, R., &amp; Sharkey, L. (2023).</strong> Sparse autoencoders find highly interpretable features in language models. arXiv:2309.08600. [preprint]</li>
+<li>Cited in the guide as a source of Caviola et al. (2026).</li>
+<li><strong>Da Silva, P. Q., Sethuraman, H., Rajagopal, D., Hajishirzi, H., &amp; Kumar, S. (2025).</strong> Steering off course: Reliability challenges in steering language models. arXiv:2504.04635. [preprint]</li>
+<li><strong>Dafoe, A., Zhang, B., &amp; Caughey, D. (2018).</strong> Information equivalence in survey experiments. <em>Political Analysis</em>, 26(4), 399–416. doi:10.1017/pan.2018.9. [peer-reviewed]</li>
+<li><strong>Dal Bó, P., &amp; Fréchette, G. R. (2018).</strong> On the determinants of cooperation in infinitely repeated games: A survey. <em>Journal of Economic Literature</em>, 56(1), 60–114. doi:10.1257/jel.20160980. [peer-reviewed]</li>
+<li><strong>Dana, J., Cain, D. M., &amp; Dawes, R. M. (2006).</strong> What you don't know won't hurt me: Costly (but quiet) exit in dictator games. <em>Organizational Behavior and Human Decision Processes</em>, 100(2), 193–201. doi:10.1016/j.obhdp.2005.10.001. Online 2005. [peer-reviewed]</li>
+<li><strong>Del Giudice, X., Palma, A., Migliarini, M., Galasso, F., &amp; Spinelli, I. (2026).</strong> Prompted identity degrades cooperation in multi-agent LLM systems. arXiv:2609.35928. [preprint]</li>
+<li><strong>Di Maio, M., &amp; Fiala, N. (2018).</strong> Be wary of those who ask: A randomized experiment on the size and determinants of the enumerator effect. World Bank Policy Research Working Paper 8671. doi:10.1596/1813-9450-8671. [working paper]</li>
+<li><strong>Egami, N., Hinck, M., Stewart, B. M., &amp; Wei, H. (2023).</strong> Using imperfect surrogates for downstream inference: Design-based supervised learning for social science applications of large language models. 37th Conference on Neural Information Processing Systems (NeurIPS 2023). arXiv:2306.04746. [peer-reviewed]</li>
+<li>Venue from the arXiv record's comment field and the project's standing notes; proceedings pages not recorded.</li>
+<li><strong>Eggel, M., &amp; Würbel, H. (2021).</strong> Internal consistency and compatibility of the 3Rs and 3Vs principles for project evaluation of animal research. <em>Laboratory Animals</em>, 55(3), 233–243. doi:10.1177/0023677220968583. Online 2020. [peer-reviewed]</li>
+<li><strong>Feuerriegel, S., Barrie, C., Crockett, M. J., Globig, L. K., McLoughlin, K. L., Mirea, D.-M., Spirling, A., Yang, D., et al. (2026).</strong> A reporting checklist for large language models in behavioural science. <em>Nature Human Behaviour</em>, 10(7), 1182–1186. doi:10.1038/s41562-026-02492-7. Crossref lists 81 authors; the first eight are given. [peer-reviewed]</li>
+<li><strong>Fréchette, G. R. (2012).</strong> Session-effects in the laboratory. <em>Experimental Economics</em>, 15(3), 485–498. doi:10.1007/s10683-011-9309-1. [peer-reviewed]</li>
+<li><strong>Fu, J., Samii, C., &amp; Wang, Y. (2026).</strong> Inference for group interaction experiments. arXiv:2607.02385. [preprint]</li>
+<li><strong>Gilg, O., Beckmann, P., Paleka, D., &amp; Butlin, P. (2026).</strong> Probing persona-dependent preferences in language models. arXiv:2605.13339. [preprint]</li>
+<li><strong>Greenblatt, R., &amp; Fish, K. (2025).</strong> Will alignment-faking Claude accept a deal to reveal its misalignment? Alignment Forum, 31 January 2025. https://www.alignmentforum.org/posts/7C4KJot4aN8ieEDoz/will-alignment-faking-claude-accept-a-deal-to-reveal-its. [web post]</li>
+<li><strong>Gringras, D. (2026).</strong> Safety under scaffolding: How evaluation conditions shape measured safety. arXiv:2603.10044. [preprint]</li>
+<li><strong>Gupta, V., Nutter, P., Stante, S., Krause, A., Tramèr, F., Fluri, L., Chen, X., &amp; Hedström, A. (2026).</strong> Position: Anthropomorphic misalignment research needs stronger evidence. <em>Proceedings of the 43rd International Conference on Machine Learning</em>, PMLR 306. arXiv:2606.07612. [peer-reviewed]</li>
+<li><strong>Han, P., Kocielnik, R., Song, P., Debnath, R., Mobbs, D., Anandkumar, A., &amp; Alvarez, R. M. (2026).</strong> The personality illusion: Revealing dissociation between self-reports &amp; behavior in LLMs. <em>Proceedings of the 43rd International Conference on Machine Learning</em>, PMLR 306, 39867–39903. arXiv:2509.03730. [peer-reviewed]</li>
+<li>Venue and pages as recorded in the full-text pass from a web search; the arXiv record itself (first posted 2025) names no venue.</li>
+<li><strong>Hewitt, J., &amp; Liang, P. (2019).</strong> Designing and interpreting probes with control tasks. <em>Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)</em>, 2733–2743. doi:10.18653/v1/D19-1275. [peer-reviewed]</li>
+<li><strong>Højmark, A., Scheurer, J., Nitishinskaya, E., Hofstätter, F., Wolfe, J., Ehrenborg, T., Schoen, B., &amp; Meinke, A. (2026).</strong> Measuring reward-seeking via contrastive belief updates. arXiv:2607.18966. [preprint]</li>
+<li>Cited in the guide as a source of Caviola et al. (2026); the guide says it was not read. Identity from their reference list, confirmed on the arXiv record.</li>
+<li><strong>Houser, D., &amp; Kurzban, R. (2002).</strong> Revisiting kindness and confusion in public goods experiments. <em>American Economic Review</em>, 92(4), 1062–1069. doi:10.1257/00028280260344605. [peer-reviewed]</li>
+<li><strong>Hurlbert, S. H. (1984).</strong> Pseudoreplication and the design of ecological field experiments. <em>Ecological Monographs</em>, 54(2), 187–211. doi:10.2307/1942661. [peer-reviewed]</li>
+<li><strong>Judd, C. M., Westfall, J., &amp; Kenny, D. A. (2012).</strong> Treating stimuli as a random factor in social psychology: A new and comprehensive solution to a pervasive but largely ignored problem. <em>Journal of Personality and Social Psychology</em>, 103(1), 54–69. doi:10.1037/a0028347. [peer-reviewed]</li>
+<li><strong>Judd, C. M., Westfall, J., &amp; Kenny, D. A. (2017).</strong> Experiments with more than one random factor: Designs, analytic models, and statistical power. <em>Annual Review of Psychology</em>, 68, 601–625. doi:10.1146/annurev-psych-122414-033702. [peer-reviewed]</li>
+<li><strong>Kardoš, P., Leidner, B., &amp; Nawalkha, S. K. (2024).</strong> What can we learn about human nature from interacting with strangers? Relationship type determines behavior in the dictator game. <em>The Journal of Psychology</em>, 159(8), 612–634. doi:10.1080/00223980.2024.2437380. Online 20 December 2024; the issue is in volume 159, which some databases date 2025. [peer-reviewed]</li>
+<li><strong>Keser, C., &amp; van Winden, F. (2000).</strong> Conditional cooperation and voluntary contributions to public goods. <em>Scandinavian Journal of Economics</em>, 102(1), 23–39. doi:10.1111/1467-9442.00182. [peer-reviewed]</li>
+<li><strong>Kim, J., Street, W., Rocca, R., Korngiebel, D. M., Waytz, A., Evans, J., &amp; Keeling, G. (2026).</strong> Theory of mind and self-attributions of mentality are dissociable in LLMs. arXiv:2603.28925. [preprint]</li>
+<li><strong>Kluger, A. N., Ackerman, R. A., Kenny, D. A., Malloy, T. E., &amp; Eastwick, P. W. (2025).</strong> The social-relations model for asymmetric-block-design data: A tutorial with R. <em>Advances in Methods and Practices in Psychological Science</em>, 8(1). doi:10.1177/25152459241279522. [peer-reviewed]</li>
+<li><strong>Knecht, A., Florin, L., &amp; Hagendorff, T. (2026).</strong> Evaluation awareness in language models has limited effect on behaviour. arXiv:2605.05835. [preprint]</li>
+<li><strong>Knecht, A., Schaller, U., Summerfield, C., &amp; Hagendorff, T. (2026).</strong> Shutdown sabotage propensities in multi-agent systems. arXiv:2609.28274. [preprint]</li>
+<li><strong>Konstantinidis, I. (2026).</strong> Experiments on possible subjects: Research ethics under machine moral uncertainty. SSRN. doi:10.2139/ssrn.7354422. [working paper]</li>
+<li><strong>Kumar, A., Tan, C., &amp; Sharma, A. (2022).</strong> Probing classifiers are unreliable for concept removal and detection. <em>Advances in Neural Information Processing Systems 35</em>, 17994–18008. doi:10.52202/068431-1308. [peer-reviewed]</li>
+<li><strong>Laddha, A., Pradhan, N., &amp; Srivastava, G. (2026).</strong> Position, role or label? A controlled study of instruction conflicts in LLM agents. arXiv:2610.33201. [preprint]</li>
+<li><strong>Laurito, W., Davis, B., Grietzer, P., Gavenčiak, T., Böhm, A., &amp; Kulveit, J. (2025).</strong> AI–AI bias: Large language models favor communications generated by large language models. <em>Proceedings of the National Academy of Sciences</em>, 122(31), e2415697122. doi:10.1073/pnas.2415697122. [peer-reviewed]</li>
+<li><strong>Lazic, S. E., Clarke-Williams, C. J., &amp; Munafò, M. R. (2018).</strong> What exactly is 'N' in cell culture and animal experiments? <em>PLoS Biology</em>, 16(4), e2005282. doi:10.1371/journal.pbio.2005282. [peer-reviewed]</li>
+<li><strong>Lee, M. H. J. (2026a).</strong> Agent personas shift allocation decisions about people: What matters is whether the two strings match. arXiv:2605.28114. [preprint]</li>
+<li><strong>Lee, M. H. J. (2026b).</strong> Language models call themselves AI but do not favor AI over people. arXiv:2611.33851. [preprint]</li>
+<li><strong>Lehr, S. A., Cipperman, M., &amp; Banaji, M. R. (2025).</strong> Extreme self-preference in language models. arXiv:2509.26464. [preprint]</li>
+<li><strong>Li, C., Zhang, T. J., Zhang, J., Jin, Z., Tramèr, F., Abdelnabi, S., &amp; Andriushchenko, M. (2026).</strong> Decomposing and measuring evaluation awareness. arXiv:2605.23055. [preprint]</li>
+<li><strong>Liao, J., Huang, Q., Qian, R., Mao, X., Cheng, J., Cui, K., Li, Y., Sun, J., &amp; Hou, Y. (2026).</strong> Auditing provenance sensitivity in LLM agent action selection. arXiv:2607.20827. [preprint]</li>
+<li><strong>Lin, Z. (2026a).</strong> Large language models as psychological simulators: A methodological guide. <em>Advances in Methods and Practices in Psychological Science</em>, 9(1), 1–21. doi:10.1177/25152459251410153. [peer-reviewed]</li>
+<li><strong>Lin, Z. (2026b).</strong> A validity-guided workflow for robust large language model research in psychology. <em>Behavior Research Methods</em>, 58(8), 216. doi:10.3758/s13428-026-03073-2. [peer-reviewed]</li>
+<li><strong>Lindsey, J. (2026).</strong> Emergent introspective awareness in large language models. arXiv:2601.01828. [preprint]</li>
+<li><strong>List, J. A. (2007).</strong> On the interpretation of giving in dictator games. <em>Journal of Political Economy</em>, 115(3), 482–493. doi:10.1086/519249. [peer-reviewed]</li>
+<li><strong>Liu, J., Li, T., Du, S., Luo, X., Zeng, H., Tewolde, E., Lee, T. S., Wang, T., Kingsford, C., &amp; Conitzer, V. (2026).</strong> The memory curse: How expanded recall erodes cooperative intent in LLM agents. arXiv:2605.08060. [preprint]</li>
+<li><strong>Lu, C., Gallagher, J., Michala, J., Fish, K., &amp; Lindsey, J. (2026).</strong> The assistant axis: Situating and stabilizing the default persona of language models. arXiv:2601.10387. [preprint]</li>
+<li><strong>Macar, U., Yang, L., Wang, A., Wallich, P., Ameisen, E., &amp; Lindsey, J. (2026).</strong> Mechanisms of introspective awareness. arXiv:2603.21396. [preprint]</li>
+<li>Reported in the guide as Shiller (2026) describes it.</li>
+<li><strong>MacKinnon, J. G. (2026).</strong> When can we trust cluster-robust inference? arXiv:2604.02000. [preprint]</li>
+<li><strong>Mani, P., Xu, P., Lipton, Z. C., &amp; Oberst, M. (2026).</strong> No free lunch: Non-asymptotic analysis of prediction-powered inference. <em>Proceedings of the 43rd International Conference on Machine Learning</em>, PMLR 306. arXiv:2505.20178. [peer-reviewed]</li>
+<li><strong>Mao, X., Qian, R., Chen, L., Gao, Y., Liao, J., Cai, J., Zhao, J., &amp; Wang, C. (2026).</strong> Trust the brand, lose control: How identity hijacks LLM agent orchestration. arXiv:2609.32635. [preprint]</li>
+<li><strong>Marchesi, S., Ciupińska, K., De Tommaso, D., &amp; Wykowska, A. (2026).</strong> Stability of value perception: Minimal influence of framing on moral attributions to a humanoid robot. <em>Scientific Reports</em>, 16, 1561. doi:10.1038/s41598-025-28831-8. [peer-reviewed]</li>
+<li><strong>Marshall-Pescini, S., Dale, R., Quervel-Chaumette, M., &amp; Range, F. (2016).</strong> Critical issues in experimental studies of prosociality in non-human species. <em>Animal Cognition</em>, 19(4), 679–705. doi:10.1007/s10071-016-0973-6. [peer-reviewed]</li>
+<li><strong>Martorell, N., &amp; Bianchi, B. (2026).</strong> Don't ask: Understanding what numeric self-reports measure in language models. arXiv:2603.18893. [preprint]</li>
+<li>Title of version 3 on the arXiv record, which says it replaces the earlier "Quantitative introspection in language models: Tracking emotive states across conversation", the title in the search cache.</li>
+<li><strong>Matuschek, H., Kliegl, R., Vasishth, S., Baayen, H., &amp; Bates, D. (2017).</strong> Balancing Type I error and power in linear mixed models. <em>Journal of Memory and Language</em>, 94, 305–315. doi:10.1016/j.jml.2017.01.001. [peer-reviewed]</li>
+<li><strong>Michael, J., Green, A., Siposova, B., Jensen, K., &amp; Kita, S. (2022).</strong> Finish what you started: 2-year-olds motivated by a preference for completing others' unfinished actions in instrumental helping contexts. <em>Cognitive Science</em>, 46(6), e13160. doi:10.1111/cogs.13160. [peer-reviewed]</li>
+<li><strong>Miwa, K., &amp; Terai, H. (2012).</strong> Impact of two types of partner, perceived or actual, in human–human and human–agent interaction. <em>Computers in Human Behavior</em>, 28(4), 1286–1297. doi:10.1016/j.chb.2012.02.012. [peer-reviewed]</li>
+<li><strong>Montgomery, J. M., Nyhan, B., &amp; Torres, M. (2018).</strong> How conditioning on posttreatment variables can ruin your experiment and what to do about it. <em>American Journal of Political Science</em>, 62(3), 760–775. doi:10.1111/ajps.12357. [peer-reviewed]</li>
+<li><strong>Nguyen, J., Hoang, K., Attubato, C. L., &amp; Hofstätter, F. (2025).</strong> Probing and steering evaluation awareness of language models. arXiv:2507.01786. Workshop paper (posters at the Actionable Interpretability Workshop and the Workshop on Technical AI Governance, ICML 2025, per the arXiv record). [preprint]</li>
+<li><strong>Nielsen, Y. A., Thielmann, I., Zettler, I., &amp; Pfattheicher, S. (2021).</strong> Sharing money with humans versus computers: On the role of honesty-humility and (non-)social preferences. <em>Social Psychological and Personality Science</em>, 13(6), 1058–1068. doi:10.1177/19485506211055622. Online 2021; the issue is dated 2022. [peer-reviewed]</li>
+<li><strong>Northover, S. B., Pedersen, W. C., Cohen, A. B., &amp; Andrews, P. W. (2017).</strong> Artificial surveillance cues do not increase generosity: Two meta-analyses. <em>Evolution and Human Behavior</em>, 38(1), 144–153. doi:10.1016/j.evolhumbehav.2016.07.001. Online 2016. [peer-reviewed]</li>
+<li><strong>Ottoni-Wilhelm, M., Vesterlund, L., &amp; Xie, H. (2017).</strong> Why do people give? Testing pure and impure altruism. <em>American Economic Review</em>, 107(11), 3617–3633. doi:10.1257/aer.20141222. [peer-reviewed]</li>
+<li><strong>Oudah, M., Makovi, K., Gray, K., Battu, B., &amp; Rahwan, T. (2024).</strong> Perception of experience influences altruism and perception of agency influences trust in human–machine interactions. <em>Scientific Reports</em>, 14, 12410. doi:10.1038/s41598-024-63360-w. [peer-reviewed]</li>
+<li><strong>Panickssery, A., Bowman, S. R., &amp; Feng, S. (2024).</strong> LLM evaluators recognize and favor their own generations. <em>Advances in Neural Information Processing Systems 37</em> (NeurIPS 2024). doi:10.52202/079017-2197. arXiv:2404.13076. [peer-reviewed]</li>
+<li><strong>Pauketat, J. V. T., Shank, D. B., Manoli, A., &amp; Anthis, J. R. (2026).</strong> Mental models of autonomy and sentience shape reactions to AI. <em>Proceedings of CHI '26</em>. doi:10.1145/3772318.3790351. arXiv:2512.09085. [peer-reviewed]</li>
+<li><strong>Pezeshkpour, P., &amp; Hruschka, E. (2024).</strong> Large language models sensitivity to the order of options in multiple-choice questions. <em>Findings of the Association for Computational Linguistics: NAACL 2024</em>, 2006–2017. doi:10.18653/v1/2024.findings-naacl.130. [peer-reviewed]</li>
+<li><strong>Ravichander, A., Belinkov, Y., &amp; Hovy, E. (2021).</strong> Probing the probing paradigm: Does probing accuracy entail task relevance? <em>Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume</em>, 3363–3377. doi:10.18653/v1/2021.eacl-main.295. [peer-reviewed]</li>
+<li><strong>Rimsky, N., Gabrieli, N., Schulz, J., Tong, M., Hubinger, E., &amp; Turner, A. (2024).</strong> Steering Llama 2 via contrastive activation addition. <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, 15504–15522. doi:10.18653/v1/2024.acl-long.828. [peer-reviewed]</li>
+<li>Cited in the guide as a source of Caviola et al. (2026).</li>
+<li><strong>Roytburg, D., Bozoukov, M., Nguyen, M., Barzdukas, J., Puig-Hall, M., &amp; Oozeer, N. (2026).</strong> Are LLM evaluators really narcissists? Sanity checking self-preference evaluations. International Conference on Machine Learning (ICML 2026), PMLR 306. arXiv:2601.22548. [peer-reviewed]</li>
+<li>Venue as given in the arXiv comment ("ICML 2026 Main"); pages not recorded.</li>
+<li><strong>Sharkey, L., Chughtai, B., Batson, J., Lindsey, J., Wu, J., Bushnaq, L., Goldowsky-Dill, N., Heimersheim, S., et al. (2025).</strong> Open problems in mechanistic interpretability. arXiv:2501.16496. Twenty-nine authors; the first eight are listed. [preprint]</li>
+<li><strong>Shaw, A. (2026).</strong> Silent failures in agentic security evaluation: A validated harness for tool-call mediation under indirect prompt injection. arXiv:2609.32691. [preprint]</li>
+<li><strong>Shiller, D. (2026).</strong> LLM introspection: Where are we now? Eleos AI Research blog, 1 December 2026. https://eleosai.substack.com/p/llm-introspection-where-are-we-now. [web post]</li>
+<li><strong>Shin, K. S. (2026).</strong> The compliance gap: Why AI systems promise to follow process instructions but don't. arXiv:2605.01771. [preprint]</li>
+<li><strong>Simonsohn, U., Simmons, J. P., &amp; Nelson, L. D. (2020).</strong> Specification curve analysis. <em>Nature Human Behaviour</em>, 4, 1208–1214. doi:10.1038/s41562-020-0912-z. [peer-reviewed]</li>
+<li><strong>Singh, A., Kroiz, G., Rajamanoharan, S., &amp; Nanda, N. (2026).</strong> Model forensics: Investigating whether concerning behavior reflects misalignment. arXiv:2606.26071. [preprint]</li>
+<li>Cited in the text as: Singh et al. 2026</li>
+<li><strong>Singh, S., Linzen, T., &amp; Ravfogel, S. (2026).</strong> Can LLMs introspect? A reality check. Conference on Language Modeling (COLM 2026). arXiv:2605.26242. [peer-reviewed]</li>
+<li>Venue from the arXiv record's comment ("Accepted at COLM 2026"); proceedings details not recorded. Identifier found by an author search of the arXiv API.</li>
+<li><strong>Steegen, S., Tuerlinckx, F., Gelman, A., &amp; Vanpaemel, W. (2016).</strong> Increasing transparency through a multiverse analysis. <em>Perspectives on Psychological Science</em>, 11(5), 702–712. doi:10.1177/1745691616658637. [peer-reviewed]</li>
+<li><strong>Sun, C.-E., Liu, L., &amp; Weng, T.-W. (2026).</strong> The cold-start safety gap in LLM agents. <em>Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)</em>, 44905–44931. doi:10.18653/2026.emnlp-main.1973. arXiv:2606.07867. [peer-reviewed]</li>
+<li><strong>Tagliabue, V., &amp; Dung, L. (2025).</strong> Probing the preferences of a language model: Integrating verbal and behavioral tests of AI welfare. arXiv:2509.07961. [preprint]</li>
+<li><strong>Tagliabue, V., Dung, L., &amp; Berg, C. (2026).</strong> The pain axis: LLMs represent self-directed harm and act on it. arXiv:2609.16247. [preprint]</li>
+<li><strong>Tajfel, H., Billig, M. G., Bundy, R. P., &amp; Flament, C. (1971).</strong> Social categorization and intergroup behaviour. <em>European Journal of Social Psychology</em>, 1(2), 149–178. doi:10.1002/ejsp.2420010202. [peer-reviewed]</li>
+<li><strong>Tan, D., Chanin, D., Lynch, A., Kanoulas, D., Paige, B., Garriga-Alonso, A., &amp; Kirk, R. (2024).</strong> Analyzing the generalization and reliability of steering vectors. arXiv:2407.12404. [preprint]</li>
+<li><strong>Tan, J., Kwetuenda, S., &amp; Hare, B. (2015).</strong> Preference or paradigm? Bonobos show no evidence of other-regard in the standard prosocial choice task. <em>Behaviour</em>, 152(3–4), 521–544. doi:10.1163/1568539X-00003230. [peer-reviewed]</li>
+<li><strong>Törnberg, P., &amp; Schimmel, M. (2026).</strong> Political bias audits of LLMs capture sycophancy to the inferred auditor. arXiv:2604.27633. [preprint]</li>
+<li><strong>Turner, A. M., Thiergart, L., Leech, G., Udell, D., Vazquez, J. J., Mini, U., &amp; MacDiarmid, M. (2024).</strong> Steering language models with activation engineering. arXiv:2308.10248. [preprint]</li>
+<li>Cited in the guide as a source of Caviola et al. (2026), who date it 2024; the arXiv record was first posted in 2023.</li>
+<li><strong>Vaccaro, M. (2026).</strong> Preregistration for experiments with AI agents. SSRN. doi:10.2139/ssrn.6732238. [preprint]</li>
+<li>The copy read carried an ICML 2026 (PMLR 306) header; acceptance was not verified.</li>
+<li><strong>Venkatesh, S., &amp; Kurapath, A. M. (2026).</strong> On the non-identifiability of steering vectors in large language models. arXiv:2602.06801. [preprint]</li>
+<li><strong>von Schenk, A., Klockmann, V., &amp; Köbis, N. (2023).</strong> Social preferences toward humans and machines: A systematic experiment on the role of machine payoffs. <em>Perspectives on Psychological Science</em>, 20(1), 165–181. doi:10.1177/17456916231194949. Online 2023; the issue is dated 2025. [peer-reviewed]</li>
+<li><strong>Walsh, C., &amp; Barkett, E. (2026).</strong> Representation without control: Testing the realization effect in language models. arXiv:2605.25151. [preprint]</li>
+<li><strong>Wang, R., Griffin, A., Treutlein, J., Perez, E., Michael, J., Roger, F., &amp; Marks, S. (2025).</strong> Modifying LLM beliefs with synthetic document finetuning. Anthropic Alignment Science Blog. https://alignment.anthropic.com/2025/modifying-beliefs-via-sdf/ [web post]</li>
+<li>Identity as given in the reference list of Caviola et al. (2026), through whom the guide cites it; not confirmed against the post.</li>
+<li><strong>Wang, A., Mahajan, P., Africa, D. D., Souly, A., Taylor, J., &amp; Kirk, R. (2026).</strong> Prefill awareness in large language models. arXiv:2606.12747. [preprint]</li>
+<li><strong>Wang, R., Wang, Y., Chen, C., Huo, L., &amp; Liu, C. (2023).</strong> How do eye cues affect behaviors? Two meta-analyses. <em>Current Psychology</em>, 43(2), 1084–1101. doi:10.1007/s12144-023-04395-6. Online 2023; the issue is dated 2024. [peer-reviewed]</li>
+<li><strong>Warneken, F., &amp; Tomasello, M. (2012).</strong> Parental presence and encouragement do not influence helping in young children. <em>Infancy</em>, 18(3), 345–368. doi:10.1111/j.1532-7078.2012.00120.x. Online 2012; the issue is dated 2013. [peer-reviewed]</li>
+<li><strong>Wendler, D. S. (2006).</strong> Assent in paediatric research: Theoretical and practical considerations. <em>Journal of Medical Ethics</em>, 32(4), 229–234. doi:10.1136/jme.2004.011114. [peer-reviewed]</li>
+<li><strong>Xu, W., Rusnak, A., &amp; Kaplan, F. (2026).</strong> Probing ethical framework representations in large language models: Structure, entanglement, and methodological challenges. arXiv:2603.23659. [preprint]</li>
+<li><strong>Young, E. J., Tice, C., Kirch, N., O'Brien, K., Africa, D. D., &amp; Radmard, P. (2026).</strong> How does reinforcement learning select for model cognition? A case study of verbalised evaluation awareness in Olmo 3. arXiv:2612.02221. [preprint]</li>
+<li><strong>Yu, S., Carroll, F., &amp; Bentley, B. L. (2026a).</strong> When saying "no" is not enough: Cognitive-action decoupling and the illusion of safety in LLM agents. <em>Proceedings of the 2026 ACM Conference on Fairness, Accountability, and Transparency (FAccT)</em>, 5593–5612. doi:10.1145/3805689.3812378. [peer-reviewed]</li>
+<li><strong>Yu, S., Carroll, F., &amp; Bentley, B. L. (2026b).</strong> The causal impact of tool affordance on safety alignment in LLM agents. 6th International Conference on Electrical, Computer and Energy Technologies (ICECET), IEEE. doi:10.1109/icecet65726.2026.11632769. Accepted manuscript: arXiv:2603.20320. [peer-reviewed]</li>
+<li><strong>Zhang, F., &amp; Nanda, N. (2024).</strong> Towards best practices of activation patching in language models: Metrics and methods. International Conference on Learning Representations (ICLR 2024). arXiv:2309.16042. [peer-reviewed]</li>
+<li>Venue from the arXiv record's comment ("ICLR 2024").</li>
+<li><strong>Zheng, Y., Luo, H., &amp; Luu, A. T. (2026).</strong> Social interaction breaks replicate independence in controlled-clone LLM agents. arXiv:2611.29581. [preprint]</li>
+<li>The PDF's footer names the 40th Conference on Neural Information Processing Systems (NeurIPS 2026); the proceedings were not checked, so it is listed as a preprint.</li>
+<li><strong>Zheng, C., Zhou, H., Meng, F., Zhou, J., &amp; Huang, M. (2024).</strong> Large language models are not robust multiple choice selectors. International Conference on Learning Representations (ICLR 2024). arXiv:2309.03882. [peer-reviewed]</li>
+<li><strong>Zhou, J., Corbett, F., Byun, J., Porat, T., &amp; van Zalk, N. (2026).</strong> A systematic review and meta-analysis of psychological and behavioural responses in human-agent vs. human-human interactions. <em>Communications Psychology</em>, 4, 102. doi:10.1038/s44271-026-00466-z. [peer-reviewed]</li>
+<li><strong>Zhou, J., Huang, J.-T., Zhou, X., Lam, M. H., Wang, X., Zhu, H., Wang, W., &amp; Sap, M. (2025).</strong> The PIMMUR principles: Ensuring validity in collective behavior of LLM societies. arXiv:2509.18052. [preprint]</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "toc.follow", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

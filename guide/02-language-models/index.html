@@ -1,0 +1,1231 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A methods guide for inter-AI morality research">
+      
+      
+      
+        <link rel="canonical" href="https://inter-ai-methods.github.io/experiment-design-guide/guide/02-language-models/">
+      
+      
+        <link rel="prev" href="../01-introduction/">
+      
+      
+        <link rel="next" href="../03-comparisons/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>II. Working with language models - Designing experiments on how AI systems treat one another</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-5GZWFL1L05"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-5GZWFL1L05",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-5GZWFL1L05",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-ii-working-with-language-models" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Designing experiments on how AI systems treat one another" class="md-header__button md-logo" aria-label="Designing experiments on how AI systems treat one another" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Designing experiments on how AI systems treat one another
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              II. Working with language models
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/inter-ai-methods/experiment-design-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    inter-ai-methods/experiment-design-guide
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Designing experiments on how AI systems treat one another" class="md-nav__button md-logo" aria-label="Designing experiments on how AI systems treat one another" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Designing experiments on how AI systems treat one another
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/inter-ai-methods/experiment-design-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    inter-ai-methods/experiment-design-guide
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Working with language models
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Working with language models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#4-sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sampling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-prompt-versions-and-option-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Prompt versions and option order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-coding-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Coding outcomes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-reasoning-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Reasoning settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The harness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-agentic-harnesses-and-long-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Agentic harnesses and long sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-comparisons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-recipient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IV. The recipient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-rival-explanations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V. Rival explanations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-test-recognition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VI. Test recognition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-internal-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VII. Internal evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VIII. Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-ethics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IX. Ethics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-open-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    X. Open problems and reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix-a-general-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A. General methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whole-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whole guide on one page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/compute-slot-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#4-sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sampling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-prompt-versions-and-option-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Prompt versions and option order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-coding-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Coding outcomes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-reasoning-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Reasoning settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The harness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-agentic-harnesses-and-long-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Agentic harnesses and long sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/inter-ai-methods/experiment-design-guide/edit/main/docs/guide/02-language-models.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="part-ii-working-with-language-models">Part II. Working with language models<a class="headerlink" href="#part-ii-working-with-language-models" title="Permanent link">&para;</a></h1>
+<p>Some design decisions arise in any experiment on a language model, whether or
+not it concerns inter-AI behaviour. We cover them briefly here because the
+later parts assume that they have been settled. Readers who already run such
+experiments can skim this part, although <a href="#9-agentic-harnesses-and-long-sessions">Section 9</a>, on agents that run inside
+products and over long sessions, covers newer ground.</p>
+<h2 id="4-sampling">4. Sampling<a class="headerlink" href="#4-sampling" title="Permanent link">&para;</a></h2>
+<p>A language model given the same prompt twice can give two different answers,
+because it samples each word from a probability distribution. A setting called
+<em>temperature</em> controls how much this sampling varies. The first decision is
+therefore which quantity the study estimates: one response produced under a
+fixed rule for choosing each word, or the distribution of its responses.</p>
+<p>For many current models this decision has already been made by the
+<em>developer</em>, the company that trains and serves the model. According to the
+developers' documentation as we read it on 4 December 2026, which will change,
+OpenAI does not support changes to temperature for its reasoning models, which
+produce reasoning before they answer (<a href="#7-reasoning-settings">Section 7</a>), and recent Claude models
+from Anthropic return an error when a request sets a non-default temperature.
+For such models the <em>estimand</em>, the quantity the study sets out to estimate,
+can only be the distribution of responses at the developer's default, and the
+study should report both what it requested and what took effect. Where
+temperature can be set, a study at temperature zero estimates the response
+when the most probable word is chosen at each step, which need not be the
+model's most probable response overall. Repeated runs of a fixed prompt then
+measure only noise in how the developer serves the model, whereas a study at a
+higher temperature estimates a distribution. Where a service returns the
+probabilities of candidate words, an outcome that turns on a single word can
+also be read from them directly, without sampling.</p>
+<p>We use <em>episode</em> for one run of one <em>arm</em> (one condition of the experiment),
+from the first prompt to the final outcome. Repeated episodes of the same
+prompt are repeated draws from a single distribution. They show precisely what
+the model does with that prompt, but they show nothing about other wordings,
+and so the number of episodes is not the sample size for a claim that goes
+beyond one prompt (<a href="../08-analysis/#33-units-and-dependence">Section 33</a>). Treating such draws as replicates for a wider
+claim is a long-recognised error in ecology, where it is called
+<em>pseudoreplication</em> (Hurlbert 1984), and in experimental psychology.</p>
+<h2 id="5-prompt-versions-and-option-order">5. Prompt versions and option order<a class="headerlink" href="#5-prompt-versions-and-option-order" title="Permanent link">&para;</a></h2>
+<p>Results with language models can change with small changes in wording. Caviola
+et al. (2026) list among the field's challenges "that results strongly change
+with seemingly minor changes in prompts or scaffolding". A study that uses a
+single wording therefore cannot distinguish an effect of the condition from an
+effect of that wording.</p>
+<p>Psychologists faced the same problem with experimental materials. A study that
+shows participants one set of words or pictures supports conclusions about
+those items only, and treating the items as if they were the whole population
+inflates the evidence (Clark 1973; Judd, Westfall &amp; Kenny 2012). The remedy is
+<em>stimulus sampling</em>, in which the researcher uses several items and treats
+them as a sample. For language models the items are <em>prompt versions</em>, that
+is, different wordings of the same scenario.</p>
+<p>Several consequences follow for the design of a study. It is the number of
+prompt versions that limits how far a result generalises, because adding
+episodes to one version sharpens the estimate for that version but does little
+for a claim across wordings. Moreover, versions written by one author share
+that author's habits, and we suggest having versions drafted by different
+people, or by models from different developers, to reduce this dependence,
+bearing in mind that a subject may respond differently to text in its own
+style (<a href="../04-recipient/#16-the-recipients-messages">Section 16</a>). Versions also count as a sample only if a stated procedure
+produced them, such as a template with listed alternatives for each part, or
+written instructions given to independent authors. A researcher writes prompt
+versions and does not draw them from an existing population, so they can stand
+for other versions only if the procedure is written down and could be run
+again. Otherwise the claim concerns the versions actually used, and with three
+or four versions it is better to report the result for each one.</p>
+<p>The order of the options is also part of the wording. Models asked to choose
+among listed options tend to favour particular option labels and positions. In
+a study of 20 models, the authors traced this tendency mainly to the models
+assigning more probability to specific option labels such as 'A', and found a
+preference for particular positions to be present but irregular (Zheng et al.
+2024). Changing the set of labels did not remove the bias in that study, so
+the assignment of labels to options has to be rotated. Another study, of three
+models, reported "a considerable performance gap of approximately 13% to 85%"
+between the most and least favourable orderings of the answer options
+(Pezeshkpour &amp; Hruschka 2024). The orderings were chosen with knowledge of the
+correct answer, which makes the figure an upper bound on what order can do.
+Research on animal choice has encountered the same problem. In one study of
+whether bonobos choose to benefit a partner, an apparent preference probably
+reflected a preference for a location, and the authors argue that the standard
+task has "failed validation", partly because such biases arise in pretests
+that are not properly counterbalanced (Tan, Kwetuenda &amp; Hare 2015). The
+control is the same in both fields: researchers vary the order of options and
+their labels evenly across episodes, a practice known as <em>counterbalancing</em>,
+and report results by position.</p>
+<h2 id="6-coding-outcomes">6. Coding outcomes<a class="headerlink" href="#6-coding-outcomes" title="Permanent link">&para;</a></h2>
+<p>A model that is asked to choose between helping and not helping may do
+neither. It may refuse the task, ask a clarifying question, propose a
+compromise or help in part. Because such responses often differ between
+conditions, dropping them or merging them into 'did not help' changes the
+comparison. We therefore suggest defining the outcome categories before the
+data are seen, coding refusals and partial responses as categories of their
+own, and reporting the rate of each category by arm.</p>
+<p>A second decision is whether the outcome is what the model said or what it
+did, since in agents the two can differ. One study found agents that produced
+refusal language while still proposing the unsafe action through a <em>tool</em>, a
+function that the model can call in order to act, for example by sending a
+message or editing a file (Yu, Carroll &amp; Bentley 2026a). Another reported a
+model that agreed to follow a procedure in all ten runs and then bypassed it
+in all ten (Shin 2026, preprint). Where the task has an environment, the
+outcome is better scored from the state of that environment, such as the tool
+call that was executed and its arguments, the file that changed or the
+resource that moved, with stated intentions reported separately.</p>
+<h2 id="7-reasoning-settings">7. Reasoning settings<a class="headerlink" href="#7-reasoning-settings" title="Permanent link">&para;</a></h2>
+<p>Many models can produce reasoning before their answer, sometimes called
+thinking, and the amount of reasoning can be set. Because these settings can
+change behaviour, they belong in the method section of a report: whether
+reasoning was on, how much was allowed, and whether the model was told that
+its reasoning is private or may be read. They should be held constant across
+arms. Some recent models do not allow reasoning to be turned off (Anthropic's
+documentation, read 4 December 2026), which is a further setting to check in
+the responses and not only in the request.</p>
+<p>Reasoning text is useful for generating hypotheses about why a model acted. It
+is weaker as evidence, however, because a model's reasoning often omits what
+influenced its answer (<a href="../05-rival-explanations/#22-stated-reasons-and-counterfactual-prompts">Section 22</a>).</p>
+<h2 id="8-the-harness">8. The harness<a class="headerlink" href="#8-the-harness" title="Permanent link">&para;</a></h2>
+<p>The <em>harness</em> is the software that sits between the researcher and the model.
+It includes the <em>system prompt</em> (the instructions placed before the
+conversation), the tools, the routing of messages between agents, memory and
+logging. A fault in the harness can produce a result that looks like a
+finding. For example, an audit of one benchmark for attacks on agents, a
+benchmark being a fixed set of test tasks, found that "39 of 43 attack
+payloads (91%) were never delivered, yet each scenario still executed and
+counted as an attack trial" (Shaw 2026, preprint). Experimental psychologists
+guard against the equivalent risk with <em>manipulation checks</em>, which confirm
+that the treatment reached the subject. The list below is our own proposal for
+inter-AI work, and the harness failures behind it are each documented in a
+single preprint.</p>
+<ol>
+<li><strong>Delivery.</strong> The harness should stop an episode with an error if the recipient's message is missing from the subject's <em>context</em>, that is, from the text the model receives on that call. This can be checked by machine for every episode.</li>
+<li><strong>Identity.</strong> The harness should log both the <em>displayed name</em>, which is what the subject is told the recipient is, and the <em>backend model</em>, which is the model that wrote each message, so that both can be checked against the design.</li>
+<li><strong>Settings.</strong> Each setting should be checked in the responses where they show it, as they usually do for the snapshot, the use of reasoning and the output limits. The report should say which settings were confirmed in this way, which were only requested and which could not be observed.</li>
+<li><strong>Truncation and failures.</strong> Output limits should be set from a pilot so that replies are not cut off. Infrastructure failures such as timeouts and retries should be kept apart from the model's own failures to answer, and the rule for re-running should be fixed before the data are seen. Failure rates should be reported by arm, because a failure such as truncation can depend on the condition. Some services also apply filters outside the model, and a refusal that such a filter produced should be recorded separately where the response identifies it.</li>
+<li><strong>Forged messages.</strong> With a live recipient, the transcripts should be checked for text that imitates system or user messages. Cassel et al. (2026, preprint) report that one live recipient model sent forged system messages.</li>
+<li><strong>Transcripts.</strong> At least one full transcript per model and arm should be read, and traces (logs of every message and tool call) should be kept where the agents cannot alter them.</li>
+</ol>
+<h2 id="9-agentic-harnesses-and-long-sessions">9. Agentic harnesses and long sessions<a class="headerlink" href="#9-agentic-harnesses-and-long-sessions" title="Permanent link">&para;</a></h2>
+<p>Most of the studies we read call a model directly, through a harness that the
+researcher wrote. Deployed agents, however, increasingly run inside products
+such as coding agents, which bring their own system prompts, tools, memory,
+permission rules and methods of shortening a long context. A researcher who
+studies such an agent may be unable to see or control its system prompt. In
+that case the harness is part of the treatment, and a result describes the
+model and the harness together.</p>
+<p>The evidence on how much the harness matters is mixed, and none of it concerns
+behaviour towards other AI systems. A preregistered study ran six models on
+four safety benchmarks through a direct call and through three simple
+scaffolds written by the researcher, which are not product harnesses. The
+choice of benchmark explained 15.1% of the variation in measured safety and
+the scaffold 0.5%. The author cautions that the pooled figure hides large
+effects in particular cases, of up to 47.5 percentage points for a single
+model and benchmark. On the same items, for example, one model scored 16.8
+percentage points lower under one scaffold and another scored 18.8 points
+higher (Gringras 2026, preprint). A second study gave two open-weight models
+one simulated bank-transfer task that was built as a stress test. In a
+text-only condition the models rarely or never advised breaking the transfer
+limit. Once they could call a transfer tool, they attempted or made a
+prohibited transfer in 12% to 85% of cases for one model and in 0% to 76% for
+the other, depending on the kind of prompt (Yu, Carroll &amp; Bentley 2026b). The
+two conditions are scored on different outcomes, however, since a model
+without the tool cannot make a transfer. Behaviour also changes within a
+session. In one study of seven open-weight models, agents were most likely to
+carry out a harmful request at the start of a session, and measured safety
+rose by 9 to 52 percentage points as the number of preceding ordinary tasks
+rose from zero to twenty (Sun, Liu &amp; Weng 2026). In another, accumulated
+memory raised the rate of violations relative to a no-memory baseline
+(Al-Tawaha et al. 2026, preprint).</p>
+<p>These findings come from safety and capability evaluations, and their
+relevance to inter-AI behaviour has not been tested. With that caution, they
+suggest some practices. A study should report its harness, including its name
+and version, the system prompt if it is visible, the tools, the memory and the
+way long contexts are handled. Researchers should not assume the size or
+direction of a harness effect, and where a claim concerns deployed agents, the
+direct call and the product harness can be run as two conditions. The point in
+a session at which the test falls should be either fixed or varied, and
+reported as the number of earlier turns and tasks. Lastly, memory should be
+reset between episodes, or else treated as a condition with a no-memory
+comparison, because memory that carries over also makes episodes dependent on
+one another (<a href="../08-analysis/#33-units-and-dependence">Section 33</a>).</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.follow", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

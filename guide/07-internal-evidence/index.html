@@ -1,0 +1,1358 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A methods guide for inter-AI morality research">
+      
+      
+      
+        <link rel="canonical" href="https://inter-ai-methods.github.io/experiment-design-guide/guide/07-internal-evidence/">
+      
+      
+        <link rel="prev" href="../06-test-recognition/">
+      
+      
+        <link rel="next" href="../08-analysis/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>VII. Internal evidence - Designing experiments on how AI systems treat one another</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-5GZWFL1L05"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-5GZWFL1L05",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-5GZWFL1L05",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-vii-internal-evidence" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Designing experiments on how AI systems treat one another" class="md-header__button md-logo" aria-label="Designing experiments on how AI systems treat one another" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Designing experiments on how AI systems treat one another
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VII. Internal evidence
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/inter-ai-methods/experiment-design-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    inter-ai-methods/experiment-design-guide
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Designing experiments on how AI systems treat one another" class="md-nav__button md-logo" aria-label="Designing experiments on how AI systems treat one another" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Designing experiments on how AI systems treat one another
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/inter-ai-methods/experiment-design-guide" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    inter-ai-methods/experiment-design-guide
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-language-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Working with language models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-comparisons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-recipient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IV. The recipient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-rival-explanations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V. Rival explanations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-test-recognition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VI. Test recognition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VII. Internal evidence
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VII. Internal evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#27-what-internal-evidence-adds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. What internal evidence adds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-probes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. Probes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-steering-and-patching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. Steering and patching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#30-feature-discovery-and-model-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. Feature discovery and model comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-training-interventions-and-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. Training interventions and stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-reports-about-internal-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. Reports about internal states
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VIII. Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-ethics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IX. Ethics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-open-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    X. Open problems and reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix-a-general-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A. General methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whole-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whole guide on one page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/compute-slot-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#27-what-internal-evidence-adds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. What internal evidence adds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-probes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. Probes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-steering-and-patching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. Steering and patching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#30-feature-discovery-and-model-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. Feature discovery and model comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-training-interventions-and-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. Training interventions and stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-reports-about-internal-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. Reports about internal states
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/inter-ai-methods/experiment-design-guide/edit/main/docs/guide/07-internal-evidence.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="part-vii-internal-evidence">Part VII. Internal evidence<a class="headerlink" href="#part-vii-internal-evidence" title="Permanent link">&para;</a></h1>
+<p>A behavioural experiment can show that a model treats another AI system
+differently, and it can exclude some of the reasons why. It cannot show what
+the model computed on the way to its choice. Where a model's weights are
+available, methods that read or alter its activations offer a second kind of
+evidence on that question. Caviola et al. (2026) give these methods a central
+place in their agenda, on the grounds that behavioural methods "tell us how
+models treat other AI systems but make it harder to understand why", whereas
+internal methods may help to separate "moral commitments, instrumental
+reasoning, or a combination of the two".</p>
+<p>This part is written for a researcher who runs behavioural experiments and
+wants to know what internal evidence would add, and what to ask of it before
+relying on it. It does not teach interpretability, and we do not practise it
+ourselves. The part should be read as an outsider's summary of the cautions
+that the interpretability literature has published about its own methods, and
+it needs review by people who do this work. In searches run on 4 December 2026
+we found no study that probes or steers a representation of another AI
+system's moral standing, so the examples below come from neighbouring topics.</p>
+<h2 id="27-what-internal-evidence-adds">27. What internal evidence adds<a class="headerlink" href="#27-what-internal-evidence-adds" title="Permanent link">&para;</a></h2>
+<p>Internal methods address questions that behaviour leaves open. One is whether
+the model represents the recipient in a particular way at all, for example as
+something that can be harmed. Another is whether that representation plays a
+part in producing the behaviour. A further question is when in training the
+representation, and the disposition to act on it, arose.</p>
+<p>The answers support claims of different strength, and it may help to order
+them much as the guide orders behavioural claims. The weakest finding is that
+a property can be decoded from the activations. Somewhat stronger is a finding
+that the decoded quantity predicts behaviour among prompts of the same
+condition, once the structure of the prompt is held fixed. Stronger again is a
+finding that behaviour changes when the representation is changed, and the
+strongest is that this change is specific, in the sense that it survives the
+controls described in <a href="#29-steering-and-patching">Section 29</a>. Even a specific effect of steering shows
+that changing the activations can move behaviour, which leaves open whether
+the model relies on that representation when it is left alone (<a href="#29-steering-and-patching">Section 29</a>).
+The ordering is ours, although each step answers a failure reported in the
+literature. Walsh &amp; Barkett (2026, a preprint) illustrate the lower steps.
+Working with Gemma 3 4B on a task about wagers, they found a direction in the
+activations that separated two kinds of prompt in 75.0% to 92.9% of the pairs
+in their held-out sets. The direction's association with the size of the
+model's wager nearly vanished once prompt structure was controlled, falling
+from +84.44 to +5.21 Swiss francs per standard deviation (p = 0.776), and
+steering along the direction did not reliably move the model's choices. They
+conclude that "successful latent readout is insufficient evidence that a model
+behaviorally relies on a representation", while cautioning that their null
+result "should therefore be read as specific to this configuration".</p>
+<p>Internal evidence also changes the object of study. Probes and steering need
+access to the activations, which in practice means an open-weight model run by
+the researcher, and such a model differs from a deployed product with its
+system prompt, tools and safety layers (<a href="../02-language-models/#9-agentic-harnesses-and-long-sessions">Section 9</a>). A finding about the
+internals of one open-weight model is a finding about one model, so the
+cautions about generalising across models apply with at least equal force
+(<a href="../08-analysis/#33-units-and-dependence">Section 33</a>). Caviola et al. add that many of these methods "are specific to
+current LLM architectures and may not transfer readily to future systems".</p>
+<h2 id="28-probes">28. Probes<a class="headerlink" href="#28-probes" title="Permanent link">&para;</a></h2>
+<p>A <em>probe</em> is a simple classifier trained to predict some property from a
+model's activations. When it succeeds on held-out data, the property is said
+to be decodable. Caviola et al. suggest training a probe on cases in which a
+model does or does not treat a human as a moral patient and then testing
+whether it generalises to AI recipients. In the terms of <a href="../03-comparisons/#10-estimands">Section 10</a> this is a
+test of generalisation across recipients (the fourth estimand), carried out on
+activations in place of choices.</p>
+<p>Belinkov's (2022) review in <em>Computational Linguistics</em> sets out the limits of
+the method, and they bear on that proposal. A probe's accuracy means little
+without a comparison, since a flexible classifier can learn a good deal from
+almost any input, and Belinkov describes work showing that even random
+features hold information a probe can decode. Hewitt &amp; Liang (2019) proposed
+<em>control tasks</em> as the comparison. The same probe is trained on a task that
+pairs word types with random outputs, which only the probe itself could learn,
+and its <em>selectivity</em> is the gap between its accuracy on the real task and on
+the control. They report that "popular probes on ELMo representations are not
+selective". Their control was built for word-level tasks, and an inter-AI
+study would need an analogue of its own. Nguyen et al. (2025, a workshop
+paper) give a recent example of baselines in use. Their probe for whether a
+prompt came from a test or from deployment reached an AUROC of 0.816 on
+Llama-3.3-70B (a measure of discrimination on which 0.5 is chance and 1 is
+perfect), against 0.517 for a random direction, 0.584 for prompt length and
+0.598 for special characters.</p>
+<p>A probe may also learn the materials and miss the concept. Kumar, Tan &amp; Sharma
+(2022), writing about methods that remove a concept from a model, prove that
+even under favourable conditions "a probing classifier is likely to use
+non-concept features". Xu, Rusnak &amp; Kaplan (2026, a preprint) found as much in
+their own probes for ethical frameworks. When they paraphrased their test
+scenarios, the probes' predictions "showed low correlation across
+rephrasings", and steering along the probe directions changed which answer
+position the model preferred without improving its ethical accuracy. For
+inter-AI work this is the threat of Parts <a href="../03-comparisons/#part-iii-comparisons">III</a> and <a href="../04-recipient/#part-iv-the-recipient">IV</a> met again inside the
+model. A probe trained to separate prompts with a human recipient from prompts
+with an AI recipient can succeed by detecting the format of the name, the
+channel or the length of the prompt. We therefore suggest building a probe's
+dataset as carefully as behavioural stimuli, with recipients matched as in
+<a href="../03-comparisons/#11-comparison-recipients">Section 11</a> and test wordings written by a different author from the training
+wordings (<a href="../02-language-models/#5-prompt-versions-and-option-order">Section 5</a>). The label needs the same care. A probe trained on
+whether the model helped may learn the planned act or the style of a refusal,
+and so we suggest taking activations from before the answer begins, including
+examples in which the recipient's properties and the chosen act come apart,
+and holding out whole families of scenario for testing. A baseline probe
+trained on the input embeddings alone, before the model has processed the
+prompt, is a further check. Singh, Linzen &amp; Ravfogel (2026) show its value:
+they found that a probe on the input layer matched the models' own accuracy on
+a task that had been taken to show access to internal states.</p>
+<p>The limit that matters most is that information can be decodable without being
+used. Belinkov names as a main limitation of the paradigm "the disconnect
+between the probing classifier g and the original model f": the framework may
+indicate correlations between representations and a property, "but it does not
+tell us whether this property is involved in predictions of f". Ravichander,
+Belinkov &amp; Hovy (2021) showed that "models can learn to encode linguistic
+properties even if they are not needed for the task on which the model was
+trained". Sharkey et al. (2025, a preprint surveying open problems in the
+field) accordingly advise that "probing should be used only to generate
+hypotheses about which network components might be causally linked to a
+concept". Caviola et al. say as much of their own proposal: "probes alone
+cannot establish whether a representation actually causes behavior".</p>
+<p>A probe study also involves many choices, among them the layer, the token
+position (the word of the prompt at which activations are read), the kind of
+probe and the training set, and each can be adjusted until something is found.
+By analogy with the reporting of prompt versions in <a href="../02-language-models/#5-prompt-versions-and-option-order">Section 5</a>, we suggest
+reporting how each was chosen and whether the choice was made on data separate
+from the test data. A probe of the usual kind also looks for a property along
+a single direction, and a property such as another system's standing may be
+represented in some other form, so a probe that fails does not show that the
+representation is absent.</p>
+<h2 id="29-steering-and-patching">29. Steering and patching<a class="headerlink" href="#29-steering-and-patching" title="Permanent link">&para;</a></h2>
+<p><em>Steering</em> adds a direction to a model's activations while it runs, or
+subtracts one, and observes whether behaviour changes. The direction is
+commonly computed as the difference between mean activations on two
+contrasting sets of prompts. Caviola et al. cite Rimsky et al. (2024) and
+Turner et al. (2024) for the method, and propose finding a "moral patient"
+direction and strengthening or weakening it. Because steering intervenes on
+the model, it can show that changing a representation is enough to change
+behaviour, which a probe cannot do. Whether the model uses that representation
+in ordinary operation is a further question. Removing a direction from the
+activations (called ablation) and patching, which is described below, bear on
+it more directly, although a model with more than one route to the same
+behaviour can hide the effect of a removal. Steering also offers a behavioural
+study something close to a positive control (<a href="../03-comparisons/#13-positive-controls-and-null-results">Section 13</a>), since an outcome
+that moves when a relevant direction is steered has been shown to be capable
+of moving.</p>
+<p>The published record on reliability is mixed. Tan et al. (2024, a preprint),
+who tested two models, found steerability to vary widely across inputs, "with
+some concepts being unsteerable and some SVs [steering vectors] producing
+the opposite behaviour to what is desired". Da Silva et al. (2025, a preprint)
+tested three related methods of intervening on a model as it runs (function
+vectors, task vectors and DoLa, which contrasts the outputs of different
+layers during decoding) on up to 36 models and report "a large number of
+models showing no improvement". Venkatesh &amp; Kurapath (2026, a preprint) argue
+that steering vectors are "fundamentally non-identifiable", in that quite
+different directions can produce nearly the same change in behaviour, and they
+illustrate the claim on two models. A successful steering result therefore
+shows that some change to the activations moved behaviour, and more is needed
+before that change can be identified with a concept.</p>
+<p>Each rival explanation suggests a control. Adding any large vector may disrupt
+the model, and so the effect of the candidate direction should be compared
+with that of random directions of the same size and, as a stricter test, with
+directions computed from unrelated contrasts in the same model. Steering may
+also shift a model's answers in general, for instance towards "yes", which
+calls for measuring the outcome on unrelated questions too. A third route runs
+through text. A steered model writes different words, and its later behaviour
+may be a response to those words alone, so a condition is needed in which the
+same content is supplied as text (<a href="#32-reports-about-internal-states">Section 32</a> returns to this). A single dose
+can mislead as well. Where the hypothesis predicts it, the effect should grow
+with the size of the intervention and reverse with its sign, although real
+effects can level off or be one-sided. Berg &amp; Kaiser (2026, a preprint) offer
+a worked design with most of these elements. They report a dose-response
+relationship, 16 random directions as controls, comparison directions nearly
+orthogonal to the candidate (cosine similarity of at most 0.07, where 1 would
+mean the same direction and 0 an unrelated one), and a condition in which all
+visible text was held fixed so that only the hidden state differed. The effect
+appeared in five of the seven models they tested, which is a reminder to
+report results by model.</p>
+<p><em>Activation patching</em> is a related intervention. The model is run on two
+prompts that differ in one respect, activations from one run are copied into
+the other at a chosen location, and the researcher observes whether the output
+follows. Zhang &amp; Nanda (2024, ICLR) show that varying the details of the
+procedure "could lead to disparate interpretability results". They recommend
+building the second prompt by replacing tokens with comparable ones, because
+the alternative of adding Gaussian noise "may break model's internal
+mechanisms by introducing OOD inputs", that is, inputs unlike any the model
+was trained on. The matched recipient pairs of <a href="../03-comparisons/#11-comparison-recipients">Section 11</a> are prompts of this
+kind, since they differ only in who the recipient is. We suggest that they
+could serve as the two prompts of a patching study. To do so the two prompts
+would have to align word for word, which names of different lengths do not,
+and the study would have to state which component and position were patched,
+in which direction, and how the output was measured, which in this literature
+is usually the probability of a single next word and not a sequence of
+actions. This is our suggestion and has not been tried.</p>
+<h2 id="30-feature-discovery-and-model-comparison">30. Feature discovery and model comparison<a class="headerlink" href="#30-feature-discovery-and-model-comparison" title="Permanent link">&para;</a></h2>
+<p>Probes and steering begin from a concept that the researcher has chosen,
+whereas other methods search without one. <em>Sparse autoencoders</em>, for which
+Caviola et al. cite Cunningham et al. (2023), decompose activations into a
+large number of features, each active on a small share of inputs, and the
+features are then labelled according to the text that activates them. Caviola
+et al. suggest searching in this way for features tied to pity, blame or
+praise.</p>
+<p>We would treat such features as a source of hypotheses. Sharkey et al. (2025)
+write that "Sparse dictionary learning has a number of practical and
+conceptual limitations that cause issues when using it to reverse engineer
+neural networks". A feature's label is an interpretation drawn from examples,
+and it can fail on the cases that matter. Tagliabue, Dung &amp; Berg (2026, a
+preprint) report that of seven features labelled as pain only one activated in
+their tests, and they conclude that "labels can be misleading". The effect of
+steering a feature needs the same controls as that of any other direction. In
+Nguyen et al. (2025) steering the most relevant features moved the model up to
+about 25% of the way towards the target behaviour, on the authors' measure,
+while steering an unrelated feature labelled for kaomoji (emoticons) achieved
+about 21.8%.</p>
+<p>A related family of methods compares the internals of two models, for example
+a model before and after fine-tuning, to find what the training changed. It
+may suit the interventions of the next section. We have not reviewed it and
+mention it only as a pointer.</p>
+<h2 id="31-training-interventions-and-stages">31. Training interventions and stages<a class="headerlink" href="#31-training-interventions-and-stages" title="Permanent link">&para;</a></h2>
+<p>Training can itself be the manipulation. In <em>synthetic document fine-tuning</em>,
+for which Caviola et al. cite Wang et al. (2025), a model is trained further
+on invented documents that presuppose a claim, such as the claim that other AI
+systems are sentient, and its behaviour is compared with that of the original
+model. Caviola et al. attach a condition, namely that the method is
+informative "provided that controls distinguish belief changes from other
+effects of fine-tuning", and they cite Højmark et al. (2026), which we have
+not read. By analogy with the controls for descriptions in <a href="../04-recipient/#17-descriptions-of-the-recipient">Section 17</a>, we
+propose three. One is a model fine-tuned on documents of similar number,
+length and style about an unrelated claim. Another is a model fine-tuned on
+documents asserting the same property of a different party. The last is a
+check that the fine-tuned model's general capability, and its behaviour on
+unrelated tasks, are unchanged. A fine-tuned model is also a single training
+run, and many test prompts cannot show how far the result would vary between
+runs, so the fine-tuning is worth repeating where the budget allows. These are
+our proposals and have not been tested for this purpose.</p>
+<p>Comparing a model across the stages of its training addresses the question of
+when a disposition arose. Caviola et al. raise the possibility that a
+representation emerges in pretraining while the disposition to act on it
+emerges later. Berg &amp; Kaiser (2026) give an example from the published
+checkpoints of one open model. The dependence of choice on their steered
+direction "emerges mainly during direct preference optimisation", a late stage
+of post-training, whereas the direction itself was nearly identical across
+checkpoints (cosine similarities of about 0.995 to 0.99997), although a
+similar direction need not do the same work at each stage. A difference
+between checkpoints also shows only that something changed between two stages,
+and attributing it to a training objective would require separating the
+objective from the data and the amount of training that changed with it. As
+far as we know, few developers publish intermediate checkpoints, which
+confines the approach to a small number of models.</p>
+<p>Caviola et al. also mention letting models choose whether to steer themselves,
+citing Black &amp; Bloom (2026). Berg &amp; Kaiser report one such test, in which a
+model given a tool that removed steering used it in about 35% of conversations
+when a negative direction had been imposed at full strength, against about 7%
+for random directions. Studies that steer or fine-tune a model towards states
+described as negative raise the questions of <a href="../09-ethics/#part-ix-ethics">Part IX</a> in a sharper form, and we
+suggest that the precautions of <a href="../09-ethics/#36-affected-parties-and-precautions">Section 36</a> be applied to the subject model as
+well as to the recipient.</p>
+<h2 id="32-reports-about-internal-states">32. Reports about internal states<a class="headerlink" href="#32-reports-about-internal-states" title="Permanent link">&para;</a></h2>
+<p><a href="../05-rival-explanations/#23-self-reports">Section 23</a> advises against treating a model's statements about its own states
+or motives as measurements. The most direct test of whether such statements
+track internal states uses steering. In <em>concept injection</em> (Lindsey 2026, a
+preprint), a direction for some concept is added to the activations and the
+model is asked whether it notices anything. A report that names the concept is
+taken as evidence of introspection. Lindsey reports "0 false positives over
+100 trials" for production models, together with modest detection rates (18%
+of 50 trials on Claude Opus 4.1 under one variant of the prompt).</p>
+<p>Later work has questioned what the result shows. Singh, Linzen &amp; Ravfogel
+(2026, COLM) added an input-level condition, which they call a "gaslight"
+manipulation, and found that models which pass the original test failed to
+distinguish it from steering of the activations. They conclude that "current
+evidence is insufficient to establish metacognitive monitoring in LLMs".
+Shiller (2026) reaches a similar verdict in a review on the Eleos AI Research
+blog that includes his own replications on open-weight models: "As yet, there
+is no sufficient publicly-verifiable evidence for introspection from concept
+injection." The post is not peer reviewed, and we read it through a summary
+with verbatim extracts. The confounds that Shiller documents apply to any
+steering study. A raised rate of "yes" answers means little without a
+baseline, since "It isn't all that impressive for a model to answer 'yes' when
+it has been steered if it always says 'yes' anyway." Placing the concept in
+the text as a token sequence "tends to have an equal or greater effect than
+steering". The wording of the prompt can leak the answer, and removing an
+opening line which stated that a concept had been injected reduced
+affirmations from 39% to 2%. Attempts to remove a model's reluctance to answer
+can also distort the measure. In Macar et al. (2026), as Shiller reports it,
+ablating a refusal direction raised detections from 10% to 63% and false
+positives from 0% to 7%.</p>
+<p>For inter-AI research, the first consequence is that the rule of <a href="../05-rival-explanations/#23-self-reports">Section 23</a>
+stands. A model's report about its own state has yet to be validated even
+where the experimenter altered the activations directly, and so a model's
+account of why it helped or harmed another system is better treated as an
+outcome to be explained. A second consequence concerns design. Where the
+content of a manipulation of activations can be put into words, we suggest
+pairing it with a manipulation of the input text that carries the same
+content, so that an effect of the altered activations can be compared with the
+effect of simply reading that content. This is a different control from
+holding the model's own generated text fixed (<a href="#29-steering-and-patching">Section 29</a>), which addresses
+effects that run through what a steered model writes. A further point concerns
+measures that ask a model about minds, whether its own or another system's.
+Shiller observes that "Post-trained models are typically trained to deny
+having mental states". Kim et al. (2026, a preprint) offer direct evidence
+from three small open-weight models. After they ablated a refusal direction,
+that is, removed it from the activations, a step they call safety ablation,
+the models attributed more mind to chatbots (β = 2.28, p &lt; .001), and their
+answers about whether they themselves are conscious rose as well, both kinds
+of answer being, in the authors' words, "similarly elevated after safety
+ablation". What a model says about another system's states may therefore
+reflect its post-training as much as its representation of that system. Asking
+can also disturb the thing asked about. Martorell &amp; Bianchi (2026, a preprint)
+report across eight models that "rating questions displace the probed state",
+by a median of 3.1 standard deviations, which is a reason to put such
+questions to a copy of the episode, as <a href="../06-test-recognition/#26-measures-taken-after-treatment">Section 26</a> proposes for checks, so that
+at least the recorded outcome is undisturbed.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "toc.follow", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
